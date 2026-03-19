@@ -41,20 +41,20 @@ async function handleRegister(event) {
   event.preventDefault();
 
   // Using the email field value as the username sent to the backend.
-  const username = document.getElementById("regEmail").value;
+  const email = document.getElementById("regEmail").value;
   const password = document.getElementById("regPassword").value;
 
   try {
     const response = await fetch(`${API_BASE}/api/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await response.json();
 
     if (response.ok) {
-      document.getElementById("verifyEmail").textContent = username;
+      document.getElementById("verifyEmail").textContent = email;
       showPage("verify");
     } else {
       alert("Registration failed: " + data.error);
@@ -76,15 +76,14 @@ function simulateVerification() {
 async function handleLogin(event) {
   event.preventDefault();
 
-  // Reads from the updated login field (id="loginUsername", type="text")
-  const username = document.getElementById("loginUsername").value;
+  const email = document.getElementById("email").value;
   const password = document.getElementById("pwd").value;
 
   try {
     const response = await fetch(`${API_BASE}/api/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await response.json();
@@ -110,9 +109,9 @@ function applyAuthState(user) {
     document.body.classList.remove("not-authenticated");
     document.body.classList.add("authenticated");
 
-    document.getElementById("userDropdownName").textContent = user.username;
-    document.getElementById("profileName").textContent = user.username;
-    document.getElementById("profileEmail").textContent = user.username;
+    document.getElementById("userDropdownName").textContent = user.email;
+    document.getElementById("profileName").textContent = user.email;
+    document.getElementById("profileEmail").textContent = user.email;
     document.getElementById("profileRole").textContent = user.role;
 
     if (user.role === "admin") {
